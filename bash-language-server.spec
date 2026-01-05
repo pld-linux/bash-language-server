@@ -17,6 +17,7 @@ BuildRequires:	npm
 BuildRequires:	tar >= 1:1.22
 BuildRequires:	xz
 Requires:	nodejs
+BuildArch:	noarch
 ExclusiveArch:	%{ix86} %{x8664} %{arm} aarch64
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
