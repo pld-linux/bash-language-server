@@ -1,7 +1,7 @@
 Summary:	A language server for Bash
 Name:		bash-language-server
 Version:	5.6.0
-Release:	1
+Release:	2
 License:	MIT
 Group:		Development/Tools
 Source0:	https://github.com/bash-lsp/bash-language-server/archive/server-%{version}/%{name}-%{version}.tar.gz
@@ -11,6 +11,7 @@ Source0:	https://github.com/bash-lsp/bash-language-server/archive/server-%{versi
 # tar -C bash-language-server-server-%{version} -acf bash-language-server-node_modules-%{version}.tar.xz server/node_modules
 Source1:	%{name}-node_modules-%{version}.tar.xz
 # Source1-md5:	65b69c277cf111dffe0cf344874a1caf
+Patch0:		%{name}-typescript-6.patch
 URL:		https://github.com/bash-lsp/bash-language-server
 BuildRequires:	nodejs-typescript
 BuildRequires:	npm
@@ -27,12 +28,14 @@ scripts to most editors.
 
 %prep
 %setup -q -n %{name}-server-%{version} -a1
+%patch -P0 -p1
 
 grep -r '#!.*env node' -l . | xargs %{__sed} -i -e '1 s,#!.*env node,#!/usr/bin/node,'
 
 %build
 cd server
-tsc --lib es2022
+# upstream targets TS 5.x; TS 6.0 makes the node10 moduleResolution deprecation a hard error
+tsc --lib es2022 --ignoreDeprecations 6.0
 
 %install
 rm -rf $RPM_BUILD_ROOT

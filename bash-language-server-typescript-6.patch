@@ -1,0 +1,28 @@
+--- a/server/src/analyser.ts
++++ b/server/src/analyser.ts
+@@ -1,5 +1,5 @@
+ import * as fs from 'fs'
+-import * as FuzzySearch from 'fuzzy-search'
++import FuzzySearch = require('fuzzy-search')
+ import fetch from 'node-fetch'
+ import * as url from 'url'
+ import { isDeepStrictEqual } from 'util'
+--- a/server/src/parser.ts
++++ b/server/src/parser.ts
+@@ -1,4 +1,4 @@
+-import * as Parser from 'web-tree-sitter'
++import Parser = require('web-tree-sitter')
+ 
+ const _global: any = global
+ 
+--- a/server/src/server.ts
++++ b/server/src/server.ts
+@@ -2,7 +2,7 @@
+ import * as path from 'node:path'
+ import { isDeepStrictEqual } from 'node:util'
+ 
+-import * as TurndownService from 'turndown'
++import TurndownService = require('turndown')
+ import * as LSP from 'vscode-languageserver/node'
+ import { TextDocument } from 'vscode-languageserver-textdocument'
+ 
